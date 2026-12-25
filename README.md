@@ -8,6 +8,12 @@
 
 <br/>
 
+<a href="https://adult-imcome-9pln3okqq6zb4nkdqfdmgd.streamlit.app/">
+  <img src="https://img.shields.io/badge/App%20Link-Open%20Live%20App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="App link"/>
+</a>
+
+<br/><br/>
+
 <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
 <img src="https://img.shields.io/badge/TensorFlow-Keras-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white"/>
 <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white"/>
@@ -25,11 +31,15 @@
 
 <br/><br/>
 
-**[Overview](#-overview) • [Dataset](#-dataset) • [Pipeline](#-pipeline) • [Experiments](#-experiments) • [Results](#-final-model-results) • [Getting Started](#-getting-started)**
+**[App Link](#-app-link) • [Overview](#-overview) • [Dataset](#-dataset) • [Pipeline](#-pipeline) • [Experiments](#-experiments) • [Results](#-final-model-results) • [Getting Started](#-getting-started)**
 
 </div>
 
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%"/>
+
+## 🌐 App Link
+
+**Live app:** https://adult-imcome-9pln3okqq6zb4nkdqfdmgd.streamlit.app/
 
 ## 🧠 Overview
 
@@ -45,6 +55,7 @@ Adult-imcome/
 │   └── Best_model.pkl         # Final trained Keras model (saved with joblib)
 ├── Notebook/
 │   └── Adult Income .ipynb    # Full pipeline: EDA → preprocessing → experiments → final model
+├── app.py                     # Streamlit web app
 └── requirements.txt
 ```
 
@@ -182,6 +193,12 @@ cd Adult-imcome
 pip install -r requirements.txt
 ```
 
+To run the web app locally:
+
+```bash
+streamlit run app.py
+```
+
 The notebook saves figures to a `plots/` folder, so create it before running:
 
 ```bash
@@ -204,7 +221,9 @@ probs = model.predict(X_processed)        # probability of earning >50K
 preds = (probs > 0.5).astype(int)
 ```
 
-The fitted `StandardScaler` and column list aren't saved in the repo yet, so you currently need to rerun the preprocessing cells to prepare new data.
+If `joblib.load` fails on your Python version, see `load_model()` in `app.py`, which reads the model from the same file another way.
+
+The fitted `StandardScaler` and column list aren't saved in the repo, so `app.py` rebuilds them from `adult.csv` at startup.
 
 ## 🛠️ Tech Stack
 
@@ -212,7 +231,7 @@ The fitted `StandardScaler` and column list aren't saved in the repo yet, so you
   <img src="https://skillicons.dev/icons?i=python,tensorflow,sklearn,anaconda,vscode,github" />
 </p>
 
-Python · TensorFlow / Keras · scikit-learn · pandas · NumPy · Matplotlib · Seaborn
+Python · TensorFlow / Keras · scikit-learn · pandas · NumPy · Matplotlib · Seaborn · Streamlit
 
 ## 👤 Author
 
